@@ -1,0 +1,20 @@
+services:
+  web:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: nginx-tf06
+    ports:
+      - "8000:80"
+    depends_on:
+      - cache
+
+  cache:
+    image: redis:alpine
+    container_name: redis-tf06
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
+    driver: local
